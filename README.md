@@ -2,20 +2,6 @@
 
 A WhatsApp-style multilingual AI agent and Ops Console that resolves failed **Cash on Delivery (COD)** deliveries in English, Hindi, Hinglish, and Tamil, and safely writes the outcome back into the courier's transport management system (TMS).
 
-**Repository:** https://github.com/cyber-scribe/dellivery-ndr-rescue
-**Live solution:** https://dellivery-ndr-rescue-bfsv.onrender.com/
-
-| Resource | URL |
-| :--- | :--- |
-| GitHub Repository | https://github.com/cyber-scribe/dellivery-ndr-rescue |
-| Live App (Render) | https://dellivery-ndr-rescue-bfsv.onrender.com/ |
-| Live Backend API (Render) | https://dellivery-ndr-rescue-bfsv.onrender.com |
-| Automated Grader Hooks (`ENABLE_EVAL_HOOKS=true`) | https://dellivery-ndr-rescue-bfsv.onrender.com/api/eval/conversations |
-| Architecture doc | [ARCHITECTURE.md](./ARCHITECTURE.md) |
-| 5-Minute Walkthrough Video | `https://<your-video-link>` |
-
----
-
 ## 2. Problem & Solution Overview
 
 **The problem.** In Indian D2C, roughly **18% of COD orders fail on the first delivery attempt**. If a failed attempt is not fixed quickly, the parcel becomes an **RTO (Return to Origin)** — costing the brand about **₹150–₹200** in two-way freight plus the lost sale. Today a manual ops desk calls customers hours later and reaches only about **35%**, often after the return has already begun.
@@ -35,25 +21,7 @@ The **Ops Console** lets a human watch the queue, filter cases, read the timelin
 
 ## 3. System Architecture & Tech Stack
 
-```mermaid
-flowchart LR
-    TMS["TMS API\n(30 rpm, 5xx, flaky writes)"] -->|"Webhook + Paginated Polling"| ORCH["Agent Orchestrator\n(Groq + Structured JSON)"]
-    ORCH <-->|"Pre / Post Checks"| SAFE["Safety Guard\n(PII Mask, STOP, IST Dates, No-Promise)"]
-    ORCH <-->|"REST API"| UI["WhatsApp Simulator\n& Ops Console (React)"]
-    ORCH <-->|"Env-gated Hooks"| EVAL["Automated Grader\n(/api/eval/conversations)"]
-    ORCH -->|"Deterministic SHA-256\nIdempotency-Key"| TMS
-    ORCH --> DB[("MongoDB\nShipmentCase + Timeline")]
-    DB --> UI
-```
-
-```text
-TMS API ──► Agent Orchestrator + Safety Guard
-                 │
-                 ├──► WhatsApp Simulator / Ops Console
-                 ├──► /api/eval/* grader hooks (env-gated)
-                 ▼
-        Idempotent TMS Write-Back ──► MongoDB
-```
+Full diagram, request lifecycle, data model, and trade-offs live in the companion doc **[ARCHITECTURE.md](./ARCHITECTURE.md)**. In one line:
 
 **Pipeline:** TMS API → Agent Orchestrator + Safety Guard → WhatsApp Simulator / Ops Console & `/api/eval` hooks → Idempotent TMS Write-Back → MongoDB.
 
@@ -234,17 +202,7 @@ body, `404` unknown conversation, `403` hooks disabled).
 
 ## 7. Engineering Trade-Offs & Walkthrough Notes
 
-**Key trade-offs**
-- **AI for reading, code for rules.** The LLM only produces a structured JSON decision;
-  plain `if` checks enforce the hard rules (valid date, serviceable PIN, no money
-  promises). This keeps `STOP` free/instant and makes compliance auditable.
-- **Reliability over channel breadth.** Effort went into the idempotent TMS client,
-  multilingual safety rules, the audit timeline, human takeover, and the grader hooks —
-  not Meta template approval, voice calling, or payment gateways.
-- **PII stays on our server.** Masking before the LLM and local address parsing mean no
-  raw phone, email, or street line ever leaves the backend.
-- **Free-tier-aware LLM.** A model fallback chain plus mock-TMS eval keeps the 100 req/day
-  and 30 req/min limits from breaking conversations or the benchmark.
+**Key trade-offs** are documented once, in **[ARCHITECTURE.md §3](./ARCHITECTURE.md)** (AI-for-reading/code-for-rules, idempotent writes, rate-limit-aware client, PII stays on our server, reliability over channel breadth, free-tier-aware eval).
 
 **Walkthrough Q&A**
 - **Ops Head: "a re-attempt went out on a Sunday."** Open that shipment in the Ops
