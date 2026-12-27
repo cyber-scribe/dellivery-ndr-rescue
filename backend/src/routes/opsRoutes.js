@@ -327,9 +327,9 @@ router.post('/cases/:id/human-reply', async (req, res, next) => {
 
 /**
  * POST /api/ops/cases/:id/close
- * Body: { "reason"? }
- * Lets a Human Ops Agent manually close an unresolved thread and mark the
- * shipment as RTO, logging a CASE_CLOSED_BY_OPS timeline event.
+ * Body: { "reason"?, "outcome"? } where outcome is "RESCUED" | "RTO".
+ * Lets a Human Ops Agent manually close a thread. A case resolved via HUMAN_TAKEOVER
+ * defaults to RESCUED; otherwise it defaults to RTO. Logs a CASE_CLOSED_BY_OPS event.
  */
 router.post('/cases/:id/close', async (req, res, next) => {
   try {
@@ -354,11 +354,21 @@ router.post('/cases/:id/close', async (req, res, next) => {
       });
     }
 
+    const requestedOutcome =
+      typeof req.body?.outcome === 'string' ? req.body.outcome.toUpperCase() : '';
+    if (requestedOutcome && !['RESCUED', 'RTO'].includes(requestedOutcome)) {
+      return res.status(400).json({ error: 'Field "outcome" must be "RESCUED" or "RTO".' });
+    }
+
     const previousStatus = caseDoc.status;
-    caseDoc.status = 'RTO';
+    // A thread resolved via Human Takeover counts as rescued unless ops explicitly
+    // requests RTO (e.g. the customer refused).
+    const nextStatus =
+      requestedOutcome || (previousStatus === 'HUMAN_TAKEOVER' ? 'RESCUED' : 'RTO');
+    caseDoc.status = nextStatus;
     caseDoc.timeline.push({
       event_type: 'CASE_CLOSED_BY_OPS',
-      details: { previous_status: previousStatus, reason },
+      details: { previous_status: previousStatus, outcome: nextStatus, reason },
       timestamp: new Date(),
     });
 

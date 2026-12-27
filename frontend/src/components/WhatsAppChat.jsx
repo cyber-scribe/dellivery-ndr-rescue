@@ -102,7 +102,7 @@ export default function WhatsAppChat({
   return (
     <div className="flex flex-col h-full min-h-0 bg-white">
       {/* Authentic WhatsApp-inspired conversation header */}
-      <header className="flex items-center justify-between gap-4 px-5 py-3 bg-[#075E54] text-white shrink-0">
+      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 sm:px-5 py-3 bg-[#075E54] text-white shrink-0">
         <div className="min-w-0">
           <div className="flex items-center gap-2.5 flex-wrap">
             <h2 className="text-sm font-semibold font-mono tracking-tight truncate">
@@ -123,7 +123,7 @@ export default function WhatsAppChat({
         </div>
 
         {/* Close case + Human Takeover controls */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-3 shrink-0 flex-wrap justify-end ml-auto">
           <button
             type="button"
             onClick={onCloseCase}
@@ -131,7 +131,7 @@ export default function WhatsAppChat({
             className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-md bg-rose-500/90 hover:bg-rose-600 text-white text-[11px] font-semibold whitespace-nowrap transition-colors disabled:opacity-50"
           >
             <XCircle className="h-3.5 w-3.5" />
-            <span>{isClosed ? 'Case Closed' : 'Close Case (RTO)'}</span>
+            <span>{isClosed ? 'Case Closed' : isTakeover ? 'Mark Resolved' : 'Close Case (RTO)'}</span>
           </button>
           <div className="flex items-center gap-2.5">
             <span className="text-xs font-medium text-emerald-50 whitespace-nowrap">

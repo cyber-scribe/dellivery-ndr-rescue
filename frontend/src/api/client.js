@@ -80,10 +80,10 @@ export function triggerReminder(id) {
   });
 }
 
-export function closeCase(id, reason = '') {
+export function closeCase(id, reason = '', outcome = '') {
   return request(`/api/ops/cases/${encodeURIComponent(id)}/close`, {
     method: 'POST',
-    body: { reason },
+    body: { reason, outcome },
   });
 }
 

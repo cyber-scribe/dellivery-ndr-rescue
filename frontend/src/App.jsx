@@ -172,7 +172,8 @@ export default function App() {
     setCloseBusy(true);
     setErrorBanner('');
     try {
-      const updated = await closeCase(activeCase._id);
+      const outcome = activeCase.status === 'HUMAN_TAKEOVER' ? 'RESCUED' : 'RTO';
+      const updated = await closeCase(activeCase._id, '', outcome);
       setActiveCase(updated);
       await loadDashboard();
     } catch (err) {
@@ -215,10 +216,10 @@ export default function App() {
   }
 
   return (
-    <div className="flex flex-col h-screen bg-[#F6F7F8] text-slate-900 overflow-hidden">
+    <div className="flex flex-col min-h-screen lg:h-screen bg-[#F6F7F8] text-slate-900 lg:overflow-hidden overflow-y-auto">
       {/* Top Bar Contract: single wordmark + primary action */}
-      <header className="flex items-center justify-between gap-6 px-6 h-14 bg-white border-b border-slate-200 shrink-0">
-        <span className="text-base font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0">
+      <header className="flex items-center justify-between gap-3 sm:gap-6 px-4 sm:px-6 h-14 bg-white border-b border-slate-200 shrink-0">
+        <span className="text-sm sm:text-base font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0">
           Dellivery NDR Rescue
         </span>
 
@@ -234,10 +235,11 @@ export default function App() {
           <button
             type="button"
             onClick={() => setShowSimulateModal(true)}
-            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-lg bg-[#075E54] hover:bg-[#064e46] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 h-9 px-3 sm:px-4 rounded-lg bg-[#075E54] hover:bg-[#064e46] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
           >
             <Plus className="h-4 w-4" />
-            <span>Simulate New Failed Delivery</span>
+            <span className="hidden sm:inline">Simulate New Failed Delivery</span>
+            <span className="sm:hidden">Simulate NDR</span>
           </button>
         </div>
       </header>
@@ -261,9 +263,9 @@ export default function App() {
       )}
 
       {/* 3-column split-screen Ops Console */}
-      <main className="flex-1 grid grid-cols-1 lg:grid-cols-[320px_minmax(0,1fr)_320px] min-h-0 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+      <main className="flex-1 grid grid-cols-1 lg:grid-cols-[320px_minmax(0,1fr)_320px] lg:min-h-0 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
         {/* Left column: Filterable NDR case queue */}
-        <section className="flex flex-col min-h-0 bg-white">
+        <section className="flex flex-col min-h-[300px] lg:min-h-0 bg-white">
           <div className="p-3.5 border-b border-slate-200 space-y-2.5 shrink-0">
             <div className="relative">
               <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -360,7 +362,7 @@ export default function App() {
         </section>
 
         {/* Center column: Live WhatsApp Simulator & Human Takeover */}
-        <section className="min-h-0 flex flex-col">
+        <section className="min-h-[560px] lg:min-h-0 flex flex-col">
           <WhatsAppChat
             activeCase={activeCase}
             sending={sending}
@@ -375,7 +377,7 @@ export default function App() {
         </section>
 
         {/* Right column: Audit Timeline & Quick Action */}
-        <section className="min-h-0 flex flex-col">
+        <section className="min-h-[420px] lg:min-h-0 flex flex-col">
           <TimelinePanel
             activeCase={activeCase}
             reminderBusy={reminderBusy}

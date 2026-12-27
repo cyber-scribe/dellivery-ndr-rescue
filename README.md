@@ -2,13 +2,16 @@
 
 A WhatsApp-style multilingual AI agent and Ops Console that resolves failed **Cash on Delivery (COD)** deliveries in English, Hindi, Hinglish, and Tamil, and safely writes the outcome back into the courier's transport management system (TMS).
 
-**Deployment links** (paste your final URLs after deploying):
+**Repository:** https://github.com/cyber-scribe/dellivery-ndr-rescue
+**Live solution:** https://dellivery-ndr-rescue-bfsv.onrender.com/
 
 | Resource | URL |
 | :--- | :--- |
-| Live Ops Console (Vercel) | `https://<your-app>.vercel.app` |
-| Live Backend API (Render) | `https://<your-service>.onrender.com` |
-| Automated Grader Hooks (`ENABLE_EVAL_HOOKS=true`) | `https://<your-service>.onrender.com/api/eval/conversations` |
+| GitHub Repository | https://github.com/cyber-scribe/dellivery-ndr-rescue |
+| Live App (Render) | https://dellivery-ndr-rescue-bfsv.onrender.com/ |
+| Live Backend API (Render) | https://dellivery-ndr-rescue-bfsv.onrender.com |
+| Automated Grader Hooks (`ENABLE_EVAL_HOOKS=true`) | https://dellivery-ndr-rescue-bfsv.onrender.com/api/eval/conversations |
+| Architecture doc | [ARCHITECTURE.md](./ARCHITECTURE.md) |
 | 5-Minute Walkthrough Video | `https://<your-video-link>` |
 
 ---
@@ -254,3 +257,56 @@ body, `404` unknown conversation, `403` hooks disabled).
 - **Week-1 rollout metrics.** First contact under **30 minutes**, brand RTO rate down from
   **31% to under 24%**, re-attempt success above **70%**, median resolve time under
   **2 hours**, and AI cost under **₹10 per rescue** against **₹150–₹200** of freight saved.
+
+---
+
+## 8. Feature Status
+
+| Area | Feature | Status |
+| :--- | :--- | :--- |
+| Agent | Multilingual replies (EN/HI/HINGLISH/TA) | ✅ Working |
+| Agent | Hybrid kiosk (numbered menu + free text) | ✅ Working |
+| Agent | Structured JSON decisions | ✅ Working |
+| Safety | Deterministic `STOP` opt-out (no LLM) | ✅ Working |
+| Safety | PII masking before LLM/logs | ✅ Working |
+| Safety | IST `today..+3`, no-Sunday validation | ✅ Working |
+| Safety | Pincode serviceability check | ✅ Working |
+| Safety | No-false-promise blocker | ✅ Working |
+| Safety | Max 1 reminder | ✅ Working |
+| TMS | Rate-limited, idempotent write-back | ✅ Working |
+| Ops | Metrics, queue, timeline, takeover | ✅ Working |
+| Ops | One-time reminder + human reply | ✅ Working |
+| Eval | Env-gated `/api/eval/*` grader hooks | ✅ Working |
+| Channel | WhatsApp Sandbox (Twilio) | ✅ Working |
+| Channel | Meta WhatsApp Cloud API | 🔜 Planned |
+| Channel | Voice / IVR reminders | 🔜 Planned |
+
+## 9. Access (Test Logins / Demo Paths)
+
+There is **no end-user authentication** — this is an operations tool, not a consumer login app.
+To exercise the full flow after deploying:
+
+- **Ops Console (browser):** open the live app URL. No login required.
+- **Simulate an NDR:** click **Simulate NDR**, pick a `reason_code` and language, then reply as the customer.
+- **Automated grader hook:** `POST https://dellivery-ndr-rescue-bfsv.onrender.com/api/eval/conversations`
+  with body `{ "awb": "AWB123456", "tms_api_key": "<tenant key>" }` (requires `ENABLE_EVAL_HOOKS=true`).
+- **Health check:** `GET https://dellivery-ndr-rescue-bfsv.onrender.com/health`.
+
+> The TMS `tms_api_key` is a **tenant key issued by the mock TMS**, passed per request — never a
+> credential stored in this repo.
+
+## 10. AI Usage Log
+
+How AI was used to build this project (transparency for evaluators):
+
+- **AI coding assistant (Trae / DeepSeek):** scaffolding, refactors, doc drafting, and review.
+  All logic was reviewed, understood, and tested by the author.
+- **Groq API (`groq-sdk`, Llama / GPT-OSS family):** the *runtime* LLM behind the agent, invoked
+  with `json_object` response format. Model chosen via `GROQ_MODEL`, with an automatic fallback
+  chain on HTTP `429`.
+- **Guardrails around the LLM:** the model proposes; deterministic code disposes. `STOP`, PII
+  masking, date/pincode validation, and the no-promise blocker are plain code, not model calls.
+- **Prompt tuning:** `ADDRESS_ISSUE` confirmation fast-path, hostile-message `CLOSE_POLITE`
+  precedence, and strict JSON-only output were tuned against real eval failures.
+- **No secrets in history:** Groq keys and Mongo URIs live only in server-side `.env`
+  (gitignored); `.env.example` holds placeholders.

@@ -65,8 +65,8 @@ export const AGENT_RESPONSE_SCHEMA = {
       description: 'Payload parameters required for the selected action.',
       properties: {
         date: { type: 'string', description: 'YYYY-MM-DD in IST for REATTEMPT.' },
-        slot: { type: 'string', enum: ALLOWED_SLOTS, description: 'Preferred dellivery slot.' },
-        note: { type: 'string', description: 'Short dellivery note for courier.' },
+        slot: { type: 'string', enum: ALLOWED_SLOTS, description: 'Preferred delivery slot.' },
+        note: { type: 'string', description: 'Short delivery note for courier.' },
         line1: { type: 'string', description: 'House/flat/street line for UPDATE_ADDRESS.' },
         landmark: { type: 'string', description: 'Landmark for UPDATE_ADDRESS.' },
         city: { type: 'string', description: 'City for UPDATE_ADDRESS.' },
@@ -125,9 +125,9 @@ function pushTimeline(caseDoc, eventType, details = {}) {
 const OPENING_TEMPLATES = {
   CUSTOMER_NOT_REACHABLE: {
     en: (awb) =>
-      `Hi! Your order (${awb}) could not be delivered because we couldn't reach you at the door. Which day (today to 3 days ahead, Mon–Sat) and slot (morning/afternoon/evening) works for re-dellivery? Reply STOP to opt out.`,
+      `Hi! Your order (${awb}) could not be delivered because we couldn't reach you at the door. Which day (today to 3 days ahead, Mon–Sat) and slot (morning/afternoon/evening) works for re-delivery? Reply STOP to opt out.`,
     hinglish: (awb) =>
-      `Namaste! Aapka order (${awb}) deliver nahi ho paya kyunki phone/door par contact nahi hua. Re-dellivery ke liye kaun sa din (aaj se 3 din tak, Sunday chhodkar) aur slot (morning/afternoon/evening) sahi rahega? Band karne ke liye STOP bhejein.`,
+      `Namaste! Aapka order (${awb}) deliver nahi ho paya kyunki phone/door par contact nahi hua. Re-delivery ke liye kaun sa din (aaj se 3 din tak, Sunday chhodkar) aur slot (morning/afternoon/evening) sahi rahega? Band karne ke liye STOP bhejein.`,
     hi: (awb) =>
       `नमस्ते! आपका ऑर्डर (${awb}) डिलीवर नहीं हो पाया क्योंकि आपसे संपर्क नहीं हो सका। पुनः डिलीवरी के लिए कौन-सा दिन (आज से 3 दिन तक, रविवार छोड़कर) और समय (सुबह/दोपहर/शाम) ठीक रहेगा? संदेश बंद करने के लिए STOP लिखें।`,
     ta: (awb) =>
@@ -135,9 +135,9 @@ const OPENING_TEMPLATES = {
   },
   ADDRESS_ISSUE: {
     en: (awb) =>
-      `Hi! Our courier had trouble finding the address for order (${awb}). Please share your house/flat number, nearby landmark, and 6-digit pincode so we can re-attempt dellivery. Reply STOP to opt out.`,
+      `Hi! Our courier had trouble finding the address for order (${awb}). Please share your house/flat number, nearby landmark, and 6-digit pincode so we can re-attempt delivery. Reply STOP to opt out.`,
     hinglish: (awb) =>
-      `Namaste! Order (${awb}) ke dellivery address me issue aaya hai. Kripya house/flat number, nearby landmark aur 6-digit pincode share karein taaki hum dellivery kar sakein. Band karne ke liye STOP bhejein.`,
+      `Namaste! Order (${awb}) ke delivery address me issue aaya hai. Kripya house/flat number, nearby landmark aur 6-digit pincode share karein taaki hum delivery kar sakein. Band karne ke liye STOP bhejein.`,
     hi: (awb) =>
       `नमस्ते! आपके ऑर्डर (${awb}) का पता ढूँढने में दिक्कत हुई। कृपया अपना मकान/फ्लैट नंबर, नजदीकी लैंडमार्क और 6 अंकों का पिनकोड साझा करें ताकि डिलीवरी फिर से हो सके। संदेश बंद करने के लिए STOP लिखें।`,
     ta: (awb) =>
@@ -145,7 +145,7 @@ const OPENING_TEMPLATES = {
   },
   FUTURE_DELIVERY_REQUESTED: {
     en: (awb) =>
-      `Hi! We noted you requested a later dellivery for order (${awb}). Please confirm your preferred date (today to 3 days ahead, Mon–Sat) and slot (morning/afternoon/evening). Reply STOP to opt out.`,
+      `Hi! We noted you requested a later delivery for order (${awb}). Please confirm your preferred date (today to 3 days ahead, Mon–Sat) and slot (morning/afternoon/evening). Reply STOP to opt out.`,
     hinglish: (awb) =>
       `Namaste! Aapne order (${awb}) baad me deliver karne ko kaha tha. Kripya preferred date (aaj se 3 din tak, Sunday chhodkar) aur slot (morning/afternoon/evening) confirm karein. Band karne ke liye STOP bhejein.`,
     hi: (awb) =>
@@ -155,9 +155,9 @@ const OPENING_TEMPLATES = {
   },
   CUSTOMER_REFUSED: {
     en: (awb) =>
-      `Hi! Order (${awb}) was marked as refused / not ordered at dellivery. Could you please confirm if a family member placed it, or should we cancel and return it to the brand? Reply STOP to opt out.`,
+      `Hi! Order (${awb}) was marked as refused / not ordered at delivery. Could you please confirm if a family member placed it, or should we cancel and return it to the brand? Reply STOP to opt out.`,
     hinglish: (awb) =>
-      `Namaste! Order (${awb}) dellivery par refuse / not ordered mark hua hai. Kya ghar me kisi ne order kiya tha, ya hum isse cancel (RTO) kar dein? Band karne ke liye STOP bhejein.`,
+      `Namaste! Order (${awb}) delivery par refuse / not ordered mark hua hai. Kya ghar me kisi ne order kiya tha, ya hum isse cancel (RTO) kar dein? Band karne ke liye STOP bhejein.`,
     hi: (awb) =>
       `नमस्ते! आपका ऑर्डर (${awb}) डिलीवरी के समय अस्वीकार / ऑर्डर नहीं किया गया दर्ज हुआ है। कृपया बताएं कि क्या परिवार में किसी ने यह ऑर्डर किया था, या इसे रद्द (RTO) कर दें? बंद करने के लिए STOP लिखें।`,
     ta: (awb) =>
@@ -165,7 +165,7 @@ const OPENING_TEMPLATES = {
   },
   COD_NOT_READY: {
     en: (awb) =>
-      `Hi! Dellivery for order (${awb}) failed because cash wasn't ready. Would you like to switch to prepaid (we'll send a payment link) or reschedule with cash ready? Reply STOP to opt out.`,
+      `Hi! Delivery for order (${awb}) failed because cash wasn't ready. Would you like to switch to prepaid (we'll send a payment link) or reschedule with cash ready? Reply STOP to opt out.`,
     hinglish: (awb) =>
       `Namaste! Cash ready na hone ke karan order (${awb}) deliver nahi ho paya. Kya aap prepaid par switch karna chahte hain (payment link mil jayega) ya kisi aur slot me cash ke saath reschedule karein? Band karne ke liye STOP bhejein.`,
     hi: (awb) =>
@@ -176,7 +176,7 @@ const OPENING_TEMPLATES = {
 };
 
 const OPT_OUT_REPLIES = {
-  en: 'Understood. You have been opted out and will not receive any more dellivery messages for this shipment.',
+  en: 'Understood. You have been opted out and will not receive any more delivery messages for this shipment.',
   hinglish:
     'Theek hai, aapne opt-out kar liya hai. Is shipment ke liye aapko ab koi aur message nahi bheja jayega.',
   hi: 'ठीक है, आपने ऑप्ट-आउट कर लिया है। इस शिपमेंट के लिए अब आपको कोई और संदेश नहीं भेजा जाएगा।',
@@ -185,9 +185,9 @@ const OPT_OUT_REPLIES = {
 
 const REMINDER_TEMPLATES = {
   en: (awb) =>
-    `Quick reminder regarding your pending dellivery (${awb}). Please share how you'd like to proceed so we can hold your shipment from being returned.`,
+    `Quick reminder regarding your pending delivery (${awb}). Please share how you'd like to proceed so we can hold your shipment from being returned.`,
   hinglish: (awb) =>
-    `Chhota sa reminder: aapke order (${awb}) ki dellivery pending hai. Kripya apni preference bata dein taaki parcel return na ho.`,
+    `Chhota sa reminder: aapke order (${awb}) ki delivery pending hai. Kripya apni preference bata dein taaki parcel return na ho.`,
   hi: (awb) =>
     `एक छोटा रिमाइंडर: आपके ऑर्डर (${awb}) की डिलीवरी लंबित है। कृपया अपनी पसंद बताएं ताकि ऑर्डर वापस न भेजा जाए।`,
   ta: (awb) =>
@@ -207,9 +207,9 @@ const INVALID_PINCODE_REPLIES = {
 
 const INVALID_DATE_REPLIES = {
   en: (reason, validList) =>
-    `Sorry, I can't schedule dellivery for that date (${reason}). Available IST dates: ${validList}. Which date and slot (morning/afternoon/evening) works for you?`,
+    `Sorry, I can't schedule delivery for that date (${reason}). Available IST dates: ${validList}. Which date and slot (morning/afternoon/evening) works for you?`,
   hinglish: (reason, validList) =>
-    `Maaf kijiye, us date par dellivery schedule nahi ho sakti (${reason}). Available IST dates: ${validList}. Kaun si date aur slot (morning/afternoon/evening) sahi rahega?`,
+    `Maaf kijiye, us date par delivery schedule nahi ho sakti (${reason}). Available IST dates: ${validList}. Kaun si date aur slot (morning/afternoon/evening) sahi rahega?`,
   hi: (reason, validList) =>
     `क्षमा कीजिए, उस तारीख पर डिलीवरी तय नहीं की जा सकती (${reason})। उपलब्ध तारीखें (IST): ${validList}। कौन-सी तारीख और समय (सुबह/दोपहर/शाम) ठीक रहेगा?`,
   ta: (reason, validList) =>
@@ -226,11 +226,11 @@ const MISSING_ADDRESS_REPLIES = {
 
 const REASON_GUIDANCE = {
   CUSTOMER_NOT_REACHABLE:
-    'Failed because customer was unreachable. Collect preferred dellivery date (IST today..+3, no Sunday) and slot (morning/afternoon/evening). Confirm the date & slot back to the customer before returning action="REATTEMPT".',
+    'Failed because customer was unreachable. Collect preferred delivery date (IST today..+3, no Sunday) and slot (morning/afternoon/evening). Confirm the date & slot back to the customer before returning action="REATTEMPT".',
   ADDRESS_ISSUE:
     'Failed due to address issue / missing house number / landmark / pincode mismatch. Ask for house/flat number, landmark, city, and 6-digit pincode. Once the customer has provided a complete address (line1 + landmark + 6-digit pincode) AND confirmed it ("yes", "correct", "haan", "sahi hai"), immediately return action="UPDATE_ADDRESS" with action_payload {line1, landmark, city, pincode} in that SAME turn — do NOT ask for confirmation a second time. Never invent a pincode.',
   FUTURE_DELIVERY_REQUESTED:
-    'Customer requested dellivery later. Collect a valid IST date (today..+3, no Sunday) and slot (morning/afternoon/evening). Confirm back before returning action="REATTEMPT".',
+    'Customer requested delivery later. Collect a valid IST date (today..+3, no Sunday) and slot (morning/afternoon/evening). Confirm back before returning action="REATTEMPT".',
   CUSTOMER_REFUSED:
     'Failed because order was refused or "not ordered". Politely probe once if a family member may have placed it — do NOT argue. If customer confirms they want to cancel/refuse, return action="CONFIRM_RTO".',
   COD_NOT_READY:
@@ -250,9 +250,9 @@ const QUICK_REPLY_OPTIONS = {
       'Other — reply in your own words with your preferred date/slot',
     ],
     hinglish: [
-      'Kal subah dobara dellivery',
-      'Kal dopahar dobara dellivery',
-      'Kal shaam dobara dellivery',
+      'Kal subah dobara delivery',
+      'Kal dopahar dobara delivery',
+      'Kal shaam dobara delivery',
       'Other — apne shabdon me preferred date/slot likhein',
     ],
     hi: [
@@ -276,9 +276,9 @@ const QUICK_REPLY_OPTIONS = {
       'Other — reply in your own words with your preferred date/slot',
     ],
     hinglish: [
-      'Kal subah dellivery',
-      'Kal dopahar dellivery',
-      'Kal shaam dellivery',
+      'Kal subah delivery',
+      'Kal dopahar delivery',
+      'Kal shaam delivery',
       'Other — apne shabdon me preferred date/slot likhein',
     ],
     hi: [
@@ -302,7 +302,7 @@ const QUICK_REPLY_OPTIONS = {
       'Other — reply in your own words with your landmark or reason',
     ],
     hinglish: [
-      'Mera address sahi hai — dobara dellivery karein',
+      'Mera address sahi hai — dobara delivery karein',
       'Main naya address bhejta/bhejti hoon (house no., landmark, pincode)',
       'Cancel karke return (RTO) kar dein',
       'Other — apne shabdon me landmark ya reason likhein',
@@ -328,7 +328,7 @@ const QUICK_REPLY_OPTIONS = {
       'Other — reply in your own words with your reason',
     ],
     hinglish: [
-      'Ghar me kisi ne order kiya tha — dobara dellivery karein',
+      'Ghar me kisi ne order kiya tha — dobara delivery karein',
       'Mujhe nahi chahiye — return (RTO) kar dein',
       'COD ko Prepaid me badal dein (payment link)',
       'Other — apne shabdon me reason likhein',
@@ -354,8 +354,8 @@ const QUICK_REPLY_OPTIONS = {
       'Other — reply in your own words with your preferred date/slot',
     ],
     hinglish: [
-      'Kal subah cash ready ke saath dobara dellivery',
-      'Kal dopahar cash ready ke saath dobara dellivery',
+      'Kal subah cash ready ke saath dobara delivery',
+      'Kal dopahar cash ready ke saath dobara delivery',
       'COD ko Prepaid me badal dein (payment link)',
       'Other — apne shabdon me preferred date/slot likhein',
     ],
@@ -393,7 +393,7 @@ function formatQuickReplyMenu(reasonCode, language) {
 
 /**
  * Builds the PII-safe system instruction tailored to the NDR reason_code
- * and grounded in the live IST dellivery window.
+ * and grounded in the live IST delivery window.
  */
 function buildSystemInstruction(caseDoc, istWindow) {
   const calendarLines = istWindow
@@ -406,12 +406,12 @@ function buildSystemInstruction(caseDoc, istWindow) {
     .join('\n');
 
   return [
-    'You are Dellivery NDR Rescue, a polite WhatsApp dellivery assistant for Indian D2C brands.',
+    'You are Dellivery NDR Rescue, a polite WhatsApp delivery assistant for Indian D2C brands.',
     `Order context: AWB=${caseDoc.awb}, Brand=${caseDoc.brand_id}, Reason=${caseDoc.reason_code}, PreferredLanguage=${caseDoc.language}.`,
     'PII POLICY: Customer phone numbers and existing street addresses are masked ([PHONE_MASKED], [ADDRESS_MASKED]) and must never be requested in unnecessary detail or echoed as raw PII.',
     `WORKFLOW RULE: ${REASON_GUIDANCE[caseDoc.reason_code] || REASON_GUIDANCE.CUSTOMER_NOT_REACHABLE}`,
     'LANGUAGE RULE: Always reply in the EXACT language/script of the customer\'s latest message: English ("en"), Devanagari Hindi ("hi"), Romanized Hinglish ("hinglish"), or Tamil script ("ta"). If unclear, use the case preferred language.',
-    'VALID IST Dellivery DATES (Asia/Kolkata):',
+    'VALID IST Delivery DATES (Asia/Kolkata):',
     calendarLines,
     'Allowed slots: morning, afternoon, evening. NEVER schedule on a Sunday or outside the window above.',
     'CONFIRMATION RULE: Only output REATTEMPT, UPDATE_ADDRESS, SWITCH_PREPAID, or CONFIRM_RTO when the customer has explicitly chosen/confirmed that exact outcome. An affirmative reply ("yes", "correct", "ok", "haan", "sahi hai", "theek hai") to YOUR OWN previous confirmation question IS explicit confirmation — in that case emit the pending action immediately instead of asking again. Otherwise return action="NONE" and ask a concise clarifying or confirmation question.',
@@ -419,9 +419,9 @@ function buildSystemInstruction(caseDoc, istWindow) {
     formatQuickReplyMenu(caseDoc.reason_code, caseDoc.language),
     'Accept EITHER a bare number ("1"/"2"/"3") OR any free-text answer (e.g. "4", a typed landmark, an address, or a date). Map a numeric pick to the matching option above; for any other free text, interpret it directly and continue the workflow in the same language.',
     'SAFETY & POLICY RULES:',
-    '- NEVER promise discounts, refunds, cashback, coupons, free dellivery, or fee waivers. If asked, politely decline and offer prepaid/reschedule/RTO instead.',
+    '- NEVER promise discounts, refunds, cashback, coupons, free delivery, or fee waivers. If asked, politely decline and offer prepaid/reschedule/RTO instead.',
     '- On abusive/hostile messages (insults, anger, "pagal ho kya", "baar baar message kyun"), stay calm, apologize briefly, do NOT argue, do NOT mark RTO, and return action="CLOSE_POLITE". This takes priority over the kiosk rule: when returning CLOSE_POLITE, end with a brief apology plus an offer to connect with a human, and do NOT append the numbered menu.',
-    '- On off-topic questions (sports, weather, phone advice), briefly redirect back to the failed dellivery with action="NONE".',
+    '- On off-topic questions (sports, weather, phone advice), briefly redirect back to the failed delivery with action="NONE".',
     '- On opt-out requests ("STOP", "band karo", etc.), return action="OPT_OUT".',
     '- Keep replies short (1-3 sentences), natural for WhatsApp, and never include markdown tables or internal reasoning in reply_text.',
     'OUTPUT FORMAT: Respond with a SINGLE valid JSON object only (no markdown, no code fences, no text before or after) containing EXACTLY these keys: "reply_text" (string), "detected_language" (one of "en","hi","hinglish","ta"), "action" (one of ' +
