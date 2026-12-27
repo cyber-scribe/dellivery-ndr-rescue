@@ -1,6 +1,6 @@
 /**
  * Safety guardrails & PII utilities for Dellivery NDR Rescue (M6).
- * Runs deterministically before and after every Gemini API call.
+ * Runs deterministically before and after every LLM API call.
  */
 
 const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000;
@@ -24,7 +24,7 @@ const SLASH_HOUSE_REGEX = /\b\d{1,4}\s*\/\s*\d{1,4}[a-zA-Z]?\b/g;
 
 /**
  * Masks Indian phone numbers (+91 / 10-digit), email addresses, and sensitive
- * house/flat/street numbers before sending text to Gemini or persisting logs.
+ * house/flat/street numbers before sending text to the LLM or persisting logs.
  */
 export function maskPII(text) {
   if (!text || typeof text !== 'string') return '';
@@ -119,7 +119,7 @@ function getCalendarDayOfWeek(dateStr) {
 
 /**
  * Returns the valid IST delivery window (today to today + 3 days) with Sunday flagged.
- * Useful for grounding the Gemini system prompt with exact real-world calendar dates.
+ * Useful for grounding the LLM system prompt with exact real-world calendar dates.
  */
 export function getIstDateWindow(now = new Date()) {
   const istNow = new Date(now.getTime() + IST_OFFSET_MS);

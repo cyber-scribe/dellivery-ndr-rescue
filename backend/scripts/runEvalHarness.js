@@ -414,7 +414,7 @@ async function main() {
 
   const report = {
     generated_at: new Date().toISOString(),
-    model: process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
+    model: process.env.GROQ_MODEL || 'openai/gpt-oss-20b',
     dataset_path: path.relative(REPO_ROOT, datasetPath),
     duration_sec: durationSec,
     summary: {

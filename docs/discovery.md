@@ -1,7 +1,7 @@
-# Discovery Note — Delivery NDR Rescue
+# Discovery Note — Dellivery NDR Rescue
 
 ## 1. Problem Context, Users & Pain Points
-Delivery fulfills COD orders for ~2,000 D2C brands. Roughly **18% of COD orders fail on the first delivery attempt** (unreachable customer, address issue, future delivery request, refusal, or cash unavailable). Every failed order that converts to **RTO (Return to Origin)** costs the brand **₹150–₹200** in two-way freight.
+Dellivery fulfills COD orders for ~2,000 D2C brands. Roughly **18% of COD orders fail on the first delivery attempt** (unreachable customer, address issue, future delivery request, refusal, or cash unavailable). Every failed order that converts to **RTO (Return to Origin)** costs the brand **₹150–₹200** in two-way freight.
 
 - **Gurugram NDR Ops Desk (40 agents)**: Works manually off exported spreadsheets, cold-calling customers hours after the failed attempt and reaching only **~35%**—often after the courier has already initiated RTO.
 - **D2C Brands**: Losing margin to preventable RTOs (pilot brand baseline: **31%** RTO rate) and escalating churn risk when delivery recovery misses the SLA.
@@ -9,7 +9,7 @@ Delivery fulfills COD orders for ~2,000 D2C brands. Roughly **18% of COD orders 
 
 ## 2. Today's Workflow vs. Automated Rescue Loop
 
-| Stage | Today (Manual) | Automated (Delivery NDR Rescue) |
+| Stage | Today (Manual) | Automated (Dellivery NDR Rescue) |
 | :--- | :--- | :--- |
 | Trigger | Spreadsheet export hours later | TMS webhook + paginated `GET /v1/ndr` polling |
 | Outreach | Cold phone calls (~35% reach) | Proactive WhatsApp message within minutes in customer's language |

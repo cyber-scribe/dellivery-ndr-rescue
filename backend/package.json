@@ -1,7 +1,7 @@
 {
-  "name": "delivery-ndr-rescue-backend",
+  "name": "dellivery-ndr-rescue-backend",
   "version": "1.0.0",
-  "description": "Backend API and resilient TMS client for Delivery NDR Rescue",
+  "description": "Backend API and resilient TMS client for Dellivery NDR Rescue",
   "type": "module",
   "main": "src/server.js",
   "engines": {
